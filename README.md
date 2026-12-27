@@ -4,10 +4,10 @@ Prebuilt Docker image of the llama.cpp RPC server with CUDA GPU acceleration, bu
 
 [![CI](https://github.com/id0ntplaygam3s/llama-rpc-worker-ampere/actions/workflows/build.yml/badge.svg)](https://github.com/id0ntplaygam3s/llama-rpc-worker-ampere/actions/workflows/build.yml)
 [![Docker Pulls](https://img.shields.io/docker/pulls/id0ntplaygam3s/llama-rpc-worker-ampere)](https://hub.docker.com/r/id0ntplaygam3s/llama-rpc-worker-ampere)
-[![llama.cpp b13721](https://img.shields.io/badge/llama.cpp-b13721-blue)](https://github.com/ggml-org/llama.cpp/releases/tag/b13721)
+[![llama.cpp b13731](https://img.shields.io/badge/llama.cpp-b13731-blue)](https://github.com/ggml-org/llama.cpp/releases/tag/b13731)
 [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Applies to: llama.cpp build `b13721` (commit `9835ebd03`) · CUDA 12.4 · NVIDIA Ampere sm_86 GPUs only — see [Hardware requirements](#hardware-requirements).
+Applies to: llama.cpp build `b13731` (commit `3c13a6e30`) · CUDA 12.4 · NVIDIA Ampere sm_86 GPUs only — see [Hardware requirements](#hardware-requirements).
 
 ## Quick start
 
@@ -72,7 +72,7 @@ id0ntplaygam3s/llama-rpc-worker-ampere:latest
 ```
 
 Every publish is also tagged with its llama.cpp build (the repo's `VERSION` pin),
-e.g. `id0ntplaygam3s/llama-rpc-worker-ampere:b13721` — use that tag to pin a version.
+e.g. `id0ntplaygam3s/llama-rpc-worker-ampere:b13731` — use that tag to pin a version.
 Each one gets a matching [GitHub release](../../releases) documenting the build.
 
 ## Usage
@@ -121,12 +121,12 @@ Don't set `-ngl` together with `--fit on`: `--fit` chooses the layer/tensor spli
 
 Download the following on your Windows machine:
 
-### llama.cpp binaries (build 13721)
-Get from the [official llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases) — for build 13721 (commit `9835ebd03`) download the CUDA **12.4** Windows zips: `llama-b13721-bin-win-cuda-12.4-x64.zip` (server + GGML/llama DLLs) and `cudart-llama-bin-win-cuda-12.4-x64.zip` (NVIDIA runtime DLLs), or build from source:
+### llama.cpp binaries (build 13731)
+Get from the [official llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases) — for build 13731 (commit `3c13a6e30`) download the CUDA **12.4** Windows zips: `llama-b13731-bin-win-cuda-12.4-x64.zip` (server + GGML/llama DLLs) and `cudart-llama-bin-win-cuda-12.4-x64.zip` (NVIDIA runtime DLLs), or build from source:
 
 ```bash
 git clone https://github.com/ggml-org/llama.cpp
-cd llama.cpp && git checkout 9835ebd03
+cd llama.cpp && git checkout 3c13a6e30
 cmake -B build -DGGML_CUDA=ON
 cmake --build build --config Release -j
 ```
@@ -283,7 +283,7 @@ bumps the llama.cpp pin itself (newest upstream `b`-tag → PR → merge on gree
 
 - GPU memory is **not reserved** at startup — allocated only when a model is loaded, freed when unloaded
 - LAN-only deployment — no internet exposure, no reverse proxy
-- Compatible with Windows `llama-server.exe` build 13721 (commit `9835ebd03`)
+- Compatible with Windows `llama-server.exe` build 13731 (commit `3c13a6e30`)
 - With `--fit on`, `--tensor-split` is ignored or overridden. For manual placement use `--fit off` with `-ngl`, `--n-cpu-moe` or `-ot`.
 - Dual-GPU needs the RPC worker reachable on port 50052 before `llama-server` starts.
 

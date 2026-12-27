@@ -8,14 +8,14 @@ exist: they live one level up, at `../_discovery/` (workspace root, outside the 
 
 Prebuilt Docker image of the **llama.cpp RPC server** (`ggml-rpc-server`, CUDA) so a second machine's
 GPU joins inference as a remote peer. The image exists for one reason: **version lockstep** with the
-Windows `llama-server.exe` coordinator (llama.cpp build `b13721`, commit `9835ebd03`) — mismatched
+Windows `llama-server.exe` coordinator (llama.cpp build `b13731`, commit `3c13a6e30`) — mismatched
 builds crash RPC connections. Deployment: worker container on Linux (Docker/TrueNAS SCALE) listening on
 TCP 50052; coordinator on Windows with `--rpc <worker>:50052`. A Windows monitoring kit
 (`hw-metrics.py` + `monitor.html` + bat files) and a benchmark harness (`benchmark/`) come along.
 
 ## Layout
 
-- `VERSION` — **the single source of the llama.cpp pin** (e.g. `b13721`). The Dockerfile clones that
+- `VERSION` — **the single source of the llama.cpp pin** (e.g. `b13731`). The Dockerfile clones that
   tag; CI derives the published image tag from it (the Hub repo name is fixed:
   `id0ntplaygam3s/llama-rpc-worker-ampere`). Bump it in exactly one place.
 - `Dockerfile` — two-stage build (CUDA 12.4 devel → runtime). Builds with `-DGGML_CUDA_NO_VMM=ON` so
@@ -109,7 +109,7 @@ standard (2026-12-24 audit). Don't create one without the owner.
 ## Releases
 
 Every Docker Hub publish also cuts a **GitHub release tagged with the VERSION pin** (e.g.
-`b13721`), created by `build.yml` after a successful publish — create-or-edit, so re-publishing
+`b13731`), created by `build.yml` after a successful publish — create-or-edit, so re-publishing
 the same pin updates the release instead of failing. Owner-approved 2026-12-26; this supersedes
 the 2026-12-24 "no releases of its own" decision (there is still no changelog or repo-internal
 versioning). The publish itself is triggered by pushes to `master` touching `Dockerfile`/`VERSION`,
